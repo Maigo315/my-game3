@@ -1,4 +1,4 @@
-/* Ver.0.2 / 基本仕様書 Ver.0.3 + 戦闘試作時の合意 */
+/* Ver.0.3 / 基本仕様書 Ver.0.3 + 戦闘試作時の合意 */
 (function(root){
 'use strict';
 const skills={
@@ -17,10 +17,10 @@ const skills={
 };
 // 効果量の調整用データ。normal / upgraded の順。説明文も変更時に更新する。
 const values={slimePunch:{power:[1.1,1.3],slimy:3},tackle:{power:[1,1.2]},mana:{power:[1,1.2]},guard:{barrier:[50,80]},spirit:{duration:[3,4],gauge:20},claw:{power:[1,1.2]},strike:{power:[1.5,2]},flower:{duration:[3,4],ctReduction:1},heal:{ratio:[.25,.4]},seed:{stacks:[6,8]},head:{power:[1,1.2]},weaken:{duration:2}};
-const ultValues={slime:{base:2,combo:3},dragon:{power:2,burn:40},fairy:{heal:.3,magRes:3},myco:{weak:2,slow:2,seed:4}};
+const ultValues={slime:{base:2,combo:4.5},dragon:{power:2,burn:40},fairy:{heal:.3,magRes:3},myco:{weak:2,slow:2,seed:4}};
 const bossValues={sweep:{power:.8},roll:{power:1.2,bind:2},grand:{power:.8},dark:{power:100,count:2},fort:{sturdy:3,barrier:150},curse:{poison:30,weakness:3}};
 const allies=[
- {id:'slime',name:'スライム娘',image:'slime.webp',role:'耐久・万能',hp:518,atk:70,mag:60,spd:30,guts:54,int:30,cur:36,love:55,res:[0,0,0],skills:['slimePunch','tackle','mana','guard'],passive:'粘液の守り',passiveDesc:'1ターン目の通常被ダメージ−50%。',ult:'スライムウェーブ',ultDesc:'物理200%。ヌルヌルなら300%、その後解除。'},
+ {id:'slime',name:'スライム娘',image:'slime.webp',role:'耐久・万能',hp:518,atk:70,mag:60,spd:30,guts:54,int:30,cur:36,love:55,res:[0,0,0],skills:['slimePunch','tackle','mana','guard'],passive:'粘液の守り',passiveDesc:'1ターン目の通常被ダメージ−50%。',ult:'スライムウェーブ',ultDesc:'敵のバリア全解除・他のバフ1種をランダム解除 → 物理200%。ヌルヌルなら450%、攻撃後ヌルヌル解除。'},
  {id:'dragon',name:'ドラゴンガール',image:'dragon_girl.webp',role:'物理・ゲージ',hp:484,atk:109,mag:40,spd:60,guts:54,int:30,cur:36,love:55,res:[0,0,-20],skills:['spirit','claw','guard','strike'],passive:'熱い闘い',passiveDesc:'各ターン最初の物理被弾時、20%でゲージ+10。バリア吸収も対象。',ult:'生焼けブレス',ultDesc:'物理200% → 火傷40。'},
  {id:'fairy',name:'フェアリー',image:'fairy.webp',role:'魔法・回復',hp:284,atk:30,mag:112,spd:92,guts:30,int:48,cur:36,love:60,res:[0,10,0],skills:['flower','mana','guard','heal'],passive:'浄化の魔力',passiveDesc:'1戦闘1回、ターン終了時の継続ダメージ前に自身のデバフをランダムに1種解除。',ult:'フェアリーヒール',ultDesc:'生存味方全員を最大HPの30%回復、魔法耐性3。'},
  {id:'myco',name:'マイコニド',image:'myconid.webp',role:'苗床・弱体',hp:440,atk:40,mag:65,spd:49,guts:30,int:42,cur:36,love:65,res:[0,0,0],skills:['seed','head','mana','weaken'],passive:'菌糸の活性',passiveDesc:'1戦闘1回、被弾後HPが1以上15%以下なら最大HP30%回復、苗床の拡大のCT解除。',ult:'ほわほわスポアー',ultDesc:'敵に虚脱2・鈍足2・苗床4。'}
