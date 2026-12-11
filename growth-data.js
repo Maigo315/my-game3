@@ -3,4 +3,11 @@ const DATA={"allies": [{"id": "slime", "name": "スライム娘", "image": "slim
 const BOSS={"id":"boss","name":"ブラックラミア","image":"black_lamia.webp","hp":3000,"atk":90,"mag":80,"spd":60,"guts":30,"int":30,"cur":30,"love":0,"res":[0,0,0],"skills":[]};
 const fields={hp:'HP',atk:'攻撃力',mag:'魔法力',spd:'素早さ',guts:'気合い',int:'知性',cur:'好奇心',love:'親愛度'},keys=Object.keys(fields),ability=keys.slice(0,4),traits=keys.slice(4);
 const groups={general:'一般',bond:'親愛度複合',harsh:'親愛度低下',focus:'能力値特化',social:'交流'};
-const weights={bond:35,harsh:30,focus:20,social:15};const schedule=['reward','normal','normal','reward','normal','normal','reward','normal','normal','reward'];
+const weights={bond:35,harsh:30,focus:20,social:15};const schedule=['reward','normal','joint','reward','normal','joint','reward','joint','normal','reward'];
+
+const JOINT=[
+ ['模擬戦闘','fire',{power:10,guts:6}],['戦術研究','fire',{power:10,int:6}],['実践演習','fire',{power:10,cur:6}],
+ ['基礎鍛錬','base',{hp:20,spd:5,guts:6}],['野外探索','base',{hp:20,spd:5,cur:6}],['連携演習','base',{power:5,spd:5,int:6}],
+ ['集団体操','other',{hp:40,love:5}],['親善試合','other',{power:10,love:5}],['親睦会','other',{love:12}],
+ ['猛特訓合宿','other',{power:15,guts:6,love:-8}],['休養日','other',{hp:80}],['総合演習','other',{atk:7,mag:7,spd:7}]
+].map(([name,group,effect],id)=>({id,name,group,effect}));
